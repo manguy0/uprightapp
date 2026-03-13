@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Upright</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <nav>
+    <a href="/" class="active">Dashboard</a>
+    <a href="/setup.html">Setup</a>
+  </nav>
+
+  <div class="container">
+    <h1>Upright</h1>
+    <h2 id="clock"></h2>
+
+    <!-- Status -->
+    <div class="card">
+      <span class="status-badge status-idle" id="statusBadge">IDLE</span>
+      <span id="nextCheckIn" style="margin-left: 1rem; color: #888;"></span>
+    </div>
+
+    <!-- Goals -->
+    <div class="card">
+      <h2>Today's Goals</h2>
+      <ul class="goals-list" id="goalsList">
+        <li style="color: #666;">No goals set</li>
+      </ul>
+    </div>
+
+    <!-- Simon Says Challenge -->
+    <div class="card" id="challengeCard">
+      <h2>PC Challenge</h2>
+      <div id="simonGame">
+        <div class="simon-grid">
+          <button class="simon-btn red" data-color="red"></button>
+          <button class="simon-btn green" data-color="green"></button>
+          <button class="simon-btn blue" data-color="blue"></button>
+          <button class="simon-btn yellow" data-color="yellow"></button>
+        </div>
+        <p class="simon-status" id="simonStatus">Waiting for alarm...</p>
+      </div>
+    </div>
+
+    <!-- Code Display -->
+    <div class="card hidden" id="codeCard">
+      <div class="code-display">
+        <h2>Dismissal Code</h2>
+        <div class="code-digits" id="codeDigits">------</div>
+        <div class="code-timer">Expires in <span class="seconds" id="codeTimer">--</span>s</div>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

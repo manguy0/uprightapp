@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Upright — Setup</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <nav>
+    <a href="/">Dashboard</a>
+    <a href="/setup.html" class="active">Setup</a>
+  </nav>
+
+  <div class="container">
+    <h1>Tomorrow's Plan</h1>
+
+    <div class="card">
+      <h2>Wake Time</h2>
+      <input type="time" id="wakeTime" value="08:00">
+    </div>
+
+    <div class="card">
+      <h2>Goals</h2>
+      <div id="goalsContainer"></div>
+      <button class="btn-secondary" onclick="addGoalInput()" style="margin-top: 0.5rem;">+ Add Goal</button>
+    </div>
+
+    <button onclick="saveSetup()" style="width: 100%; margin-top: 1rem;">Save & Arm Alarm</button>
+    <p id="saveStatus" style="text-align: center; margin-top: 1rem; color: #4caf50;"></p>
+  </div>
+
+  <script>
+    const goalsContainer = document.getElementById('goalsContainer');
+
+    function addGoalInput(value = '') {
+      const row = document.createElement('div');
+      row.className = 'goal-input-row';
+      row.innerHTML = `
+        <input type="text" placeholder="Enter a goal..." value="${value}">
+        <button onclick="this.parentElement.remove()">✕</button>
+      `;
+      goalsContainer.appendChild(row);
+      row.querySelector('input').focus();
+    }
+
+    async function loadExisting() {
+      try {
+        const res = await fetch('/goals');
+        const data = await res.json();
+        if (data.wakeTime) document.getElementById('wakeTime').value = data.wakeTime;
+        if (data.goals && data.goals.length) {
+          data.goals.forEach(g => addGoalInput(g));
+        } else {
+          addGoalInput();
+        }
+      } catch {
+        addGoalInput();
+      }
+    }
+
+    async function saveSetup() {
+      const inputs = goalsContainer.querySelectorAll('input');
+      const goals = Array.from(inputs).map(i => i.value.trim()).filter(Boolean);
+      const wakeTime = document.getElementById('wakeTime').value;
+
+      if (!goals.length) {
+        document.getElementById('saveStatus').textContent = 'Add at least one goal';
+        document.getElementById('saveStatus').style.color = '#e74c3c';
+        return;
+      }
+
+      const res = await fetch('/goals', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ goals, wakeTime })
+      });
+
+      if (res.ok) {
+        document.getElementById('saveStatus').textContent = 'Saved! Alarm armed for ' + wakeTime;
+        document.getElementById('saveStatus').style.color = '#4caf50';
+      }
+    }
+
+    loadExisting();
+  </script>
+</body>
+</html>

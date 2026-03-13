@@ -1,0 +1,27 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(node:*)",
+      "Bash(powershell:*)",
+      "Bash(echo ANDROID_HOME=$ANDROID_HOME:*)",
+      "Bash(npx:*)",
+      "Bash(npm install:*)",
+      "Bash(./gradlew assembleDebug:*)",
+      "Bash(npm ls:*)",
+      "Bash(adb devices:*)",
+      "Bash(grep:*)",
+      "Bash(curl:*)",
+      "Bash(adb install:*)",
+      "Bash(npm uninstall:*)",
+      "Bash(keytool:*)",
+      "Bash(./gradlew assembleRelease:*)",
+      "Bash(adb:*)",
+      "Bash(gradlew.bat assembleRelease:*)",
+      "Bash(bash:*)",
+      "Bash(find . -name \"*.log\" -o -name \"logcat*\" 2>/dev/null | head -20)",
+      "Bash(cd /c/Users/Riley/Documents/Projects/alarmapp/mobile/android/app/src/main/java/com && cp -r risemobile uprightmobile && ls uprightmobile/ uprightmobile/alarm/)",
+      "Bash(git init:*)",
+      "Bash(git add:*)"
+    ]
+  }
+}
